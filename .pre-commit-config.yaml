@@ -37,7 +37,7 @@ repos:
         types_or: [markdown, yaml]
 
   - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v1.19.1
+    rev: v2.4.1
     hooks:
       - id: mypy
         args:
@@ -48,11 +48,11 @@ repos:
           ]
 
   - repo: https://github.com/nbQA-dev/nbQA
-    rev: 1.9.1
+    rev: 1.10.0
     hooks:
       - id: nbqa-mypy
         types_or: [jupyter]
-        additional_dependencies: [mypy==1.19.1]
+        additional_dependencies: [mypy==2.4.1]
         args: [--ignore-missing-imports, --check-untyped-defs]
 
   - repo: https://github.com/pre-commit/sync-pre-commit-deps
