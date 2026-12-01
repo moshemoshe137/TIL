@@ -1,9 +1,7 @@
 # TIL
 
-Short notes on things learned, organized by date (`YYYY-MM-DD`).
+Today I learned:
 
-To build an entry, open a terminal in its date folder and run:
-
-```sh
-latexmk -pdf notes.tex
-```
+|    Date     |     TIL      |             Location              |
+| :---------: | :----------: | :-------------------------------: |
+| 01-Dec-2026 | ZF(C) Axioms | [ZF(C) Axioms](<./ZF(C) Axioms/>) |

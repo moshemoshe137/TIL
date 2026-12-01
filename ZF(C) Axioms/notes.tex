@@ -1,0 +1,65 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage[none]{hyphenat}
+
+\title{Today I Learned - ZF(C) Axioms}
+\author{Moshe Rubin}
+\date{1 December 2026}
+
+\begin{document}
+\maketitle
+
+\section{Axiom of Extensionality}
+
+The Axiom of Extensionality says that two sets are equal if their elements are equal.
+Formally:
+\[
+    \boxed{
+    \forall A \forall B \left[\forall x \left(x \in A \iff x \in
+      B\right) \implies A =
+    B\right]
+  }
+\]
+\\
+In English: \textbf{two sets are equal if they contain the same elements}. In more
+familiar notation,
+
+\[
+    \left( A \subseteq B \wedge B \subseteq A \right) \implies A = B
+\]
+\\
+\textbf{Notice} that there is a biconditional in the preposition. The element $x$
+needn't be in $A$ and $B$. Rather, $x \in A$ and $x \in B$ only need to have the
+\textbf{same truth value}.
+
+\subsection{The One-Way Implication}
+
+Notice that the axiom only goes in one direction: If the biconditional is true, then the
+sets are equal. However, the axiom at face value says nothing whether or not the sets
+are equal when the biconditional is false. However, we can examine its contapositive:
+\[
+    \neg\left( x \in A \iff x \in B \right) \implies A \neq B
+\]
+So the inequality follows. Theoretically, either form might have been the original
+axiom, as each implies the other.
+
+\subsection{What does it all mean?}
+
+Equality is a logical primitive. This axiom doesn't define equality. Rather, it defines
+the behavior of set objects and the binary operator `$\in$'.
+
+The axiom's funny name comes from the logical concepts of \textbf{extension} and
+\textbf{intension}.
+\begin{itemize}
+    \item \textbf{Extension:} The collection of objects that satisfy a particular
+          description.
+    \item \textbf{Intension:} The meaning, definition, or property used to describe
+          those objects.
+\end{itemize}
+For example, the sets $A = \left\{ x \in \mathbb{Z} : x^2 = 4 \right\}$ and
+$B = \left\{ x \in \mathbb{Z} : |x| = 2 \right\}$ both have the same extension: \{-2,
+2\}. The Axiom of Extensionality tells us that $A = B$. Sets are \textbf{extensional
+objects}, defined by their elements and not their descriptions.
+\end{document}
