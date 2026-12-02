@@ -68,4 +68,26 @@ For example, the sets $A = \left\{ x \in \mathbb{Z} : x^2 = 4 \right\}$ and
 $B = \left\{ x \in \mathbb{Z} : |x| = 2 \right\}$ both have the same extension: \{-2,
 2\}. The Axiom of Extensionality tells us that $A = B$. Sets are \textbf{extensional
 objects}, defined by their elements and not their descriptions.
+
+\section{Axiom of Regularity (Foundation)}
+
+The Axiom of Regularity states that every set contains at least one element that is
+disjoint from itself. Formally:
+\[
+    \boxed{
+    \forall x \left[\left(\exists a \left(a \in x\right)\right) \implies \exists y \left(y \in x \wedge \neg \exists z \left(z \in y \wedge z \in x\right)\right)\right]
+}
+\]
+In more familiar notation,
+\[
+    \forall x \left[ x \neq \varnothing \implies \exists y \in x \left( y \cap x = \varnothing \right) \right]
+\]
+Interestingly enough, this prohibits sets of the form $S = \left\{ S \right\}$, but does
+not prohibit a set such as $S = \left\{ S, 1 \right\}$. \\
+
+Not every element of a set must be disjoint from the superset. For example,
+$S = \left\{ \left\{ 2 \right\}, 2 \right\}$. Then $\left\{ 2 \right\} \in S$ and
+$S \cap \left\{ 2 \right\} = \left\{ 2 \right\} \neq \varnothing$\dots but this is fine,
+expected, normal, and okay. $S$ still contains an element, $2$, such that
+$S \cap 2 = \varnothing$ and regularity is satisfied.
 \end{document}
