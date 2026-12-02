@@ -1,4 +1,10 @@
 \documentclass[11pt,letterpaper]{article}
+
+% pdfTeX manual specifically lists the settings below as a way to make reproducible PDFs.
+% See https://tug.ctan.org/systems/doc/pdftex/manual/pdftex-a.pdf#page=27, §§4.2.3 and 4.2.9
+\pdfinfoomitdate=1 % Omit CreationDate and ModDate
+\pdftrailerid{01a23418-93bd-764c-b56d-bf8447f8cb22} % Fix the generated document ID seed
+
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{enumitem}
