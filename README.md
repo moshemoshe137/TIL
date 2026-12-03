@@ -2,8 +2,16 @@
 
 Today I learned:
 
-## [ZF(C) Axioms](<./ZF(C) Axioms/>) &mdash; 01-Dec-2026
+## [ZF(C) Axioms](<./ZF(C) Axioms/>) &mdash; 01-Dec-2026 &ndash; 03-Dec-2026
 
 - The Axiom of Extensionality &mdash; 01-Dec-2026
 - The Axiom of Regularity (Foundation) &mdash; 01-Dec-2026
   - Avoid pdfTeX metadata churn with `\pdfinfoomitdate` and `\pdftrailerid`
+- The Axiom Schema of Specification (Separation or Restricted Comprehension) &mdash;
+  03-Dec-2026
+  - Force $\LaTeX$ to place tables as they are in the source code using
+    `\usepackage{float}` and `\begin{table}[H]`.
+
+    The `[H]` option is provided by the `float` package and tells $\LaTeX$ to place the
+    table exactly at the location in the source code where it appears, rather than
+    allowing it to float to a different position.

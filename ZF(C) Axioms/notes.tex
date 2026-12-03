@@ -8,11 +8,12 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{enumitem}
+\usepackage{float} % Allows for the [H] option in tables and figures
 \usepackage[none]{hyphenat}
 
 \title{Today I Learned - ZF(C) Axioms}
 \author{Moshe Rubin}
-\date{1 December 2026}
+\date{December 1, 2026 -- \today}
 
 \begin{document}
 \maketitle
@@ -90,4 +91,74 @@ $S = \left\{ \left\{ 2 \right\}, 2 \right\}$. Then $\left\{ 2 \right\} \in S$ an
 $S \cap \left\{ 2 \right\} = \left\{ 2 \right\} \neq \varnothing$\dots but this is fine,
 expected, normal, and okay. $S$ still contains an element, $2$, such that
 $S \cap 2 = \varnothing$ and regularity is satisfied.
+
+\section{Axiom Schema of Specification (Separation or Restricted Comprehension)}
+
+The Axiom Schema of Specification states that every set $A$ has a subset $B$ containing
+exactly those elements of $A$ that satisfy a given a first-order predicate (of one or
+more variables), $\varphi\left( x, p_1, \dots, p_n \right)$. Formally, with extra
+parameters removed:
+\[
+    \boxed{
+        \forall A \exists B \forall x \left[
+            x \in B \iff \left(x \in A \land \varphi\left(x\right)\right)
+        \right]
+    }
+\]
+In more familiar notation, it says the set $B$ exists in the expression
+\[
+    B = \left\{ x \in A : \varphi(x) \right\}
+\]
+
+\subsection{Why is it an Axiom \textit{Schema}?}
+
+Unlike our first two axioms, this Axiom Schema actually specifies an infinity family of
+axioms: one for every first-order formula $\varphi$.
+
+\subsection{Why is it \textit{Restricted} Comprehension?}
+
+Notice the crucial difference between
+\begin{equation}
+    \label{ASoS with superset}
+    \left\{ x \in A : \varphi\left( x \right) \right\}
+\end{equation}
+and
+\begin{equation}
+    \label{ASoS without superset}
+    \left\{ x : \varphi\left( x \right) \right\}
+\end{equation}
+Statement~\eqref{ASoS with superset} is guaranteed to exist by the Axiom Schema of
+Specification, while the latter is not. Unrestricted comprehension as in
+statement~\eqref{ASoS without superset} is what leads to Russell's Paradox.
+
+\subsection{What does it all mean?}
+
+One consequence of the Axiom Schema of Specification is that it implies the existence of
+an empty set. For example, consider $A = \left\{ 1, 3, 5, 7 \right\}$ and
+$\varphi\left( x \right) := x\text{ is even}$. Specification guarantees the existence of
+a set
+\[
+    B = \left\{ x \in A : \varphi\left( x \right) \right\} = \varnothing
+\]
+Even more fundamentally, one might consider the function
+$\varphi\left( x \right) := \left( x \neq x \right)$, which generates the empty set over
+any superset $A$.
+
+It's important to establish what this axiom tells us versus what was already ``given'':
+\begin{table}[H]
+    \centering
+    \begin{tabular}{p{0.5\textwidth}|l}
+        \hline
+                                     \multicolumn{1}{c}{\textbf{Statement}}                              &       \multicolumn{1}{c}{\textbf{Justification}}       \\
+        \hline
+        Our formal language exists                                                                       & Given                                                  \\
+        Well-formed formulas $\varphi$ can be constructed                                                & Given from first-order logic                           \\
+        $\varphi\left( x \right)$ is true or false for any given $x$                                     & Given from first-order logic                           \\
+        $A$, $B$, and $x$ are sets                                                                       & Given in the ZF Universe: Everything in scope is a set \\
+        If the object $B = \left\{ x \in A : \varphi \left( x \right) \right\}$ exists, then it is a set & Given in the ZF Universe: Everything in scope is a set \\
+        \textbf{That object, $\mathbf{B}$, exists}                                                       & This is the Axiom Schema of Specification              \\
+        That set object, $B$, is unique                                                                  & This is the Axiom of Extensionality                    \\
+        \hline
+    \end{tabular}
+\end{table}
 \end{document}
