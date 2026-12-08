@@ -6,7 +6,7 @@ Today I learned:
 
 - The Axiom of Extensionality &mdash; 01-Dec-2026
 - The Axiom of Regularity (Foundation) &mdash; 01-Dec-2026
-  - Avoid pdfTeX metadata churn with `\pdfinfoomitdate` and `\pdftrailerid`
+  - Avoid $\text{pdf}\TeX$ metadata churn with `\pdfinfoomitdate` and `\pdftrailerid`.
 - The Axiom Schema of Specification (Separation or Restricted Comprehension) &mdash;
   03-Dec-2026
   - Force $\LaTeX$ to place tables as they are in the source code using
