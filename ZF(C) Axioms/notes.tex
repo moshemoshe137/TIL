@@ -6,7 +6,7 @@
 \pdftrailerid{01a23418-93bd-764c-b56d-bf8447f8cb22} % Fix the generated document ID seed
 
 \usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amssymb}
+\usepackage{amsmath,amssymb,amsthm}
 \usepackage{enumitem}
 \usepackage{float} % Allows for the [H] option in tables and figures
 \usepackage[none]{hyphenat}
@@ -161,4 +161,39 @@ It's important to establish what this axiom tells us versus what was already ``g
         \hline
     \end{tabular}
 \end{table}
+
+\section{Axiom of Pairing}
+
+The Axiom of Pairing states that, given any two sets, there exists a set containing
+those two elements. Formally,
+\begin{equation}
+    \label{statement of AoP}
+    \boxed{
+        \forall A \forall B \exists C \left( \left( A \in C \right) \land \left( B \in C \right) \right)
+    }
+\end{equation}
+
+\subsection{A Stronger Axiom of Pairing}
+
+The Axiom of Pairing is sometimes stated in a stronger form, which guarantees the
+existence of a set $C$ containing \textit{only} the two elements $A$ and $B$. Formally,
+\[
+    \forall A \forall B \exists C \forall x \left[ x \in C \iff \left( x = A \lor x = B \right) \right]
+\]
+
+However, we can actually derive this stronger statement from the weaker
+statement~\eqref{statement of AoP} and the \textit{Axiom Schema of Specification}:
+
+\begin{proof}
+    By the weaker Axiom of Pairing, $\exists C$ such that $A \in C$ and $B \in C$.
+
+    Consider the predicate $\varphi\left( x \right) := \left( x = A \lor x = B \right)$.
+
+    The Axiom Schema of Specification guarantees the existence of a set $D$ such that
+    \[
+        D = \left\{ x \in C : x = A \lor x = B \right\}
+    \]
+
+    Since $A \in C$ and $B \in C$, we conclude that $D = \left\{ A, B \right\}$.
+\end{proof}
 \end{document}
