@@ -11,7 +11,8 @@
 \usepackage{float} % Allows for the [H] option in tables and figures
 \usepackage[none]{hyphenat}
 
-\newtheoremstyle{break}{}{}{\itshape}{}{\bfseries}{.}{\newline}{}
+% The empty box prevents an underfull line when display math follows the heading.
+\newtheoremstyle{break}{}{}{\itshape}{}{\bfseries}{.\newline\mbox{}}{0pt}{}
 \theoremstyle{break}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
@@ -21,7 +22,8 @@
 
 \AddToHook{cmd/proof/after}{\leavevmode\par\nobreak\noindent\ignorespaces}
 
-\newcommand{\eLim}{\ensuremath{\lim_{n \to \infty} \left( 1 + \frac{1}{n} \right)^n}}
+\newcommand{\eTerm}{\ensuremath{\left( 1 + \frac{1}{n} \right)^n}}
+\newcommand{\eLim}{\ensuremath{\lim_{n \to \infty} \eTerm}}
 
 \title{Today I Learned - The Limit Definition of $e$}
 \author{Moshe Rubin}
@@ -68,6 +70,8 @@ limit equals the familiar constant, $e$.
         \binom{n}{k} := \frac{n!}{k!(n - k)!}.
     \]
 \end{definition}
+
+\section{Results}
 
 \begin{lemma}[Pascal's Rule]
     \label{pascal's rule}
@@ -154,4 +158,165 @@ the necessary base cases that $\binom{n}{0} = \binom{n}{n} = 1$.
     \end{align*}
 \end{proof}
 
+\begin{theorem}
+    \label{e > 2}
+    \[
+        L := \eLim \geq 2
+    \]
+\end{theorem}
+\begin{proof}
+    \begin{align*}
+        L =  & \eLim                                                                                                              \\
+        =    & \lim_{n \to \infty}\sum_{k=0}^n \binom{n}{k} \frac{1}{n^k}                     &  & \text{by the Binomial Theorem} \\
+        =    & \lim_{n \to \infty} 1 + n\frac{1}{n} + \sum_{k=2}^n \binom{n}{k} \frac{1}{n^k}                                     \\
+        \geq & 1 + 1                                                                                                              \\
+        =    & 2
+    \end{align*}
+    Therefore, $L \geq 2$.
+\end{proof}
+\begin{theorem}
+    \[
+        L := \eLim > 2
+    \]
+\end{theorem}
+\begin{proof}
+    Expanding the binomial theorem by one more term as in the proof above yields
+    \begin{align*}
+        L =  & \eLim                                                             \\
+        \geq & \lim_{n \to \infty} 1 + n\frac{1}{n} + \binom{n}{2}\frac{1}{n^2}  \\
+        =    & \lim_{n \to \infty} 2 + \frac{n(n - 1)}{2n^2}                     \\
+        =    & \lim_{n \to \infty} 2 + \frac{1}{2}\left( 1 - \frac{1}{n} \right) \\
+        =    & 2 + \frac{1}{2} = \frac{5}{2} > 2
+    \end{align*}
+\end{proof}
+
+\begin{lemma}
+    \[
+        \eTerm = \sum_{k=0}^n \frac{1}{k!}\prod_{j=0}^{k-1}\left( 1 - \frac{j}{n} \right)
+    \]
+\end{lemma}
+\begin{proof}
+    Recall from theorem~\ref{e > 2} that
+    \begin{equation}
+        \label{eTerm expansion}
+        \eTerm = \sum_{k=0}^n \binom{n}{k}\frac{1}{n^k}
+    \end{equation}
+    by a simple application of the Binomial Theorem.
+
+    Isolate the general summand:
+    \begin{align*}
+        \binom{n}{k}\frac{1}{n^k} = & \frac{n!}{k!(n - k)!}\frac{1}{n^k}                                                                                                             \\
+        =                           & \frac{1}{k!}\frac{n(n - 1)(n - 2)\dotsm(n - k + 1)}{n^k}                                                                                       \\
+        =                           & \frac{1}{k!}\frac{n}{n}\frac{(n - 1)}{n}\frac{(n - 2)}{n}\dotsm\frac{(n - k + 1)}{n}                                                           \\
+        =                           & \frac{1}{k!}\left( 1 - \frac{0}{n} \right)\left( 1 - \frac{1}{n} \right)\left( 1 - \frac{2}{n} \right)\dotsm\left( 1 - \frac{k - 1}{n} \right) \\
+        =                           & \frac{1}{k!}\prod_{j=0}^{k-1}\left( 1 - \frac{j}{n} \right)
+    \end{align*}
+    Substituting back to our original equation (\ref{eTerm expansion}) yields the
+    result:
+    \[
+        \eTerm = \sum_{k=0}^n \frac{1}{k!}\prod_{j=0}^{k-1}\left( 1 - \frac{j}{n} \right)
+    \]
+\end{proof}
+
+Although this expression seems quite ugly, a familiar pattern emerges when writing out
+the sum:
+\begin{align*}
+    \eTerm = & 1 + 1                                                                                                    \\
+             & + \frac{1}{2!}\left( 1 - \frac{1}{n} \right)                                                             \\
+             & + \frac{1}{3!}\left( 1 - \frac{1}{n} \right)\left( 1 - \frac{2}{n} \right)                               \\
+             & + \frac{1}{4!}\left( 1 - \frac{1}{n} \right)\left( 1 - \frac{2}{n} \right)\left( 1 - \frac{3}{n} \right) \\
+             & + \cdots
+\end{align*}
+
+As $n$ goes to infinity, each individual parenthesized factor approaches $1$. You may
+notice the emergence of the familiar series from calculus:
+\[
+    e = \sum_{k=0}^\infty \frac{1}{k!}
+\]
+
+though this still remains to be proven here.
+
+\begin{theorem}
+    $L \leq 3$
+\end{theorem}
+\begin{proof}
+    We've established that
+    \begin{equation}
+        a_n := \eTerm
+            =  \sum_{k=0}^n \frac{1}{k!}\prod_{j=0}^{k-1}\left( 1 - \frac{j}{n} \right)
+    \end{equation}
+    Each parenthesized term $\left( 1 - \frac{j}{n} \right)$ is less than or equal to
+    $1$.{\renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+        \footnote[2]{This can be formally shown by showing
+        $0 \leq j \leq k - 1 < n \implies 0 \leq 1 - \frac{j}{n} \leq 1$.}}
+    Therefore
+    \[
+        \prod_{j=0}^{k-1}\left( 1 - \frac{j}{n} \right)
+        \leq     1
+        \implies a_n
+        =        \sum_{k=0}^n \frac{1}{k!}\prod_{j=0}^{k-1}\left( 1 - \frac{j}{n} \right)
+        \leq     \sum_{k=0}^n \frac{1}{k!}
+        =        1 + \sum_{k=1}^n \frac{1}{k!}
+    \]
+    and
+    \begin{align*}
+        a_n \leq & 1 + \sum_{k=1}^n \frac{1}{k!}                                                                                         \\
+        \leq     & 1 + \sum_{k=1}^n \frac{1}{2^{k-1}}               &  & \text{since } 2^{k-1} \leq k! \text{ for } k \geq 1             \\
+        =        & 1 + \frac{1 - \left( 1/2 \right)^n}{1 - 1/2}     &  & \text{by the formula for the partial sum of a geometric series} \\
+        =        & 1 + 2\left( 1 - 2^{-n} \right) = 1 + 2 - 2^{n+1}                                                                      \\
+        =        & 3 - \frac{1}{2^{n-1}}                                                                                                 \\
+        <        & 3
+    \end{align*}
+    Therefore, $\eLim \leq 3$.
+\end{proof}
+
+Finally, we can conclude that the limit $L$ exists after ruling out oscillation using
+the \textbf{monotone convergence theorem} or noticing that the series is Cauchy.
+
+\begin{lemma}
+    \label{ln derivative}
+    \[
+        \frac{\mathrm{d}}{\mathrm{d}x} \ln(x) = \frac{1}{x}
+    \]
+\end{lemma}
+\begin{proof}
+    By the Fundamental Theorem of Calculus, we have that
+    \[
+        \frac{\mathrm{d}}{\mathrm{d}x} \int_1^x \frac{1}{t} \,dt = \frac{1}{x}.
+    \]
+\end{proof}
+
+\subsection{$L = e$}
+
+\begin{theorem}
+    $L = e$, the unique value such that $\ln(e) = 1$.
+\end{theorem}
+\begin{proof}
+    Consider
+    \[
+        \ln(1 + \frac{1}{x}) := \int_1^{1+1/x} \frac{1}{t} \,dt
+    \]
+    Then $1 \leq t \leq 1 + \frac{1}{x}$, and this implies
+    $\frac{1}{1 + \frac{1}{x}} \leq \frac{1}{t} \leq 1$. Integrating on our interval
+    throughout:
+    \[
+        \everymath{\displaystyle} \begin{array}{rlllllr}
+                                               & \int_1^{1+1/x} \frac{1}{1 + \frac{1}{x}}\,dt          & \leq & \int_1^{1+1/x} \frac{1}{t}\,dt     & \leq & \int_1^{1+1/x} 1\,dt                                       \\
+                                      \implies & \frac{1}{x + 1}                                       & \leq & \ln\left( 1 + \frac{1}{x} \right)  & \leq & \frac{1}{x}          & \text{by Lemma~\ref{ln derivative}} \\
+                                      \implies & \frac{x}{x + 1}                                       & \leq & x\ln\left( 1 + \frac{1}{x} \right) & \leq & 1                                                          \\
+                                      \implies & \lim_{x \to \infty}x\ln\left( 1 + \frac{1}{x} \right) & =    & 1                                  &      &                      &       \text{by the Squeeze Theorem}
+                                  \end{array}
+    \]
+    By the continuity of $\ln$\footnote{to be proven} and the logarithm power
+    rule\footnote{to be proven, too}, we have that
+    \begin{align*}
+        \ln L & = \ln\left[ \eLim \right]                                                                        \\
+              & = \lim_{n \to \infty} \ln\left[ \eTerm \right]           &  & \text{by continuity}               \\
+              & = \lim_{n \to \infty} n\ln\left( 1 + \frac{1}{n} \right) &  & \text{by the logarithm power rule} \\
+              & = 1                                                      &  & \text{from above}                  \\
+              & = : \ln e                                                &  & \text{by our definition of $e$}
+    \end{align*}
+    Since $\ln$ is injective\footnote{follows easily from its integral definition}, we
+    conclude that $L = e$.
+\end{proof}
 \end{document}

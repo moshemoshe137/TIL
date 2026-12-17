@@ -22,3 +22,5 @@ Today I learned:
 - Required lemmas
   - Pascal's Rule &mdash; 17-Dec-2026
   - The Binomial Theorem for integers &mdash; 17-Dec-2026
+  - Prove $\displaystyle\lim_{n \to \infty} \left(1 + \frac{1}{n}\right)^n = e$ &mdash;
+    17-Dec-2026
