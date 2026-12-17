@@ -16,3 +16,9 @@ Today I learned:
     table exactly at the location in the source code where it appears, rather than
     allowing it to float to a different position.
 - The Axiom of Pairing &mdash; 08-Dec-2026
+
+## [The Limit Definition of $e$](<./The Limit Definition of e/>) &mdash; 17-Dec-2026
+
+- Required lemmas
+  - Pascal's Rule &mdash; 17-Dec-2026
+  - The Binomial Theorem for integers &mdash; 17-Dec-2026

@@ -1,0 +1,157 @@
+\documentclass[11pt,letterpaper]{article}
+
+% pdfTeX manual specifically lists the settings below as a way to make reproducible PDFs.
+% See https://tug.ctan.org/systems/doc/pdftex/manual/pdftex-a.pdf#page=27, §§4.2.3 and 4.2.9
+\pdfinfoomitdate=1 % Omit CreationDate and ModDate
+\pdftrailerid{190e0ea5-61e9-4ae5-a882-b2b076682f11} % Fix the generated document ID seed
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{float} % Allows for the [H] option in tables and figures
+\usepackage[none]{hyphenat}
+
+\newtheoremstyle{break}{}{}{\itshape}{}{\bfseries}{.}{\newline}{}
+\theoremstyle{break}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+
+\AddToHook{cmd/proof/after}{\leavevmode\par\nobreak\noindent\ignorespaces}
+
+\newcommand{\eLim}{\ensuremath{\lim_{n \to \infty} \left( 1 + \frac{1}{n} \right)^n}}
+
+\title{Today I Learned - The Limit Definition of $e$}
+\author{Moshe Rubin}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\[
+    \boxed{e = \eLim}
+\]
+
+\section{Introduction}
+
+We aim to investigate the limit definition of $e$, \eLim. A na\"{\i}ve ``freshman''
+approach could make it look as though this limit equals $1$. We will prove that this
+limit equals the familiar constant, $e$.
+
+\begin{definition}
+    As a convention throughout, we define
+    \[
+        L = \eLim
+    \]
+    assuming that this limit exists. We will prove that $L = e$.
+\end{definition}
+\begin{definition}
+    The natural logarithm of a positive real number $x$ is defined as
+    \[
+        \ln(x) := \int_1^x \frac{1}{t} \,dt.
+    \]
+\end{definition}
+\begin{definition}
+    The number $e$ is defined as the unique\footnote{to be proven} positive real number
+    such that
+    \[
+        \ln(e) = 1.
+    \]
+\end{definition}
+\begin{definition}
+    \label{binom coef}
+    For any natural number $n$ and any natural number $k$ such that $0 \leq k \leq n$,
+    the binomial coefficient $\binom{n}{k}$ is defined as
+    \[
+        \binom{n}{k} := \frac{n!}{k!(n - k)!}.
+    \]
+\end{definition}
+
+\begin{lemma}[Pascal's Rule]
+    \label{pascal's rule}
+    \[
+        \binom{n}{k} + \binom{n}{k - 1} = \binom{n + 1}{k}
+    \]
+\end{lemma}
+
+\begin{proof}
+    \begin{align*}
+        \binom{n}{k-1} + \binom{n}{k} = &                                                                                                                                             \\
+        =                               & \frac{n!}{( k - 1 )!(n - k + 1)!} + \frac{n!}{k!(n - k)!}                                        &  & \text{by definition}~\ref{binom coef} \\
+        =                               & \frac{n \cdot ( n - 1 )\dotsm( n - k + 2 )}{( k - 1 ) \cdot ( k - 2 )\dotsm 2 \cdot 1}                                                      \\
+                                        & + \frac{n \cdot ( n - 1 )\dotsm( n - k + 1 )}{k \cdot ( k - 1 ) \cdot ( k - 2 )\dotsm 2 \cdot 1} &  & \text{by definition of factorial}     \\
+        =                               & \frac{1}{k!} \left[ \begin{aligned}
+                                                                  k & \cdot n \cdot ( n - 1 )\dotsm ( n - k + 2 ) \\
+                                                                    & + n \cdot (n - 1) \dotsm (n - k + 1)
+                                                              \end{aligned} \right] \\
+        =                               & \frac{1}{k!}\left[ n \cdot (n - 1)\dotsm(n - k + 2) \right]\left[ k + n - k + 1 \right]          &  & \text{factoring common terms}         \\
+        =                               & \frac{1}{k!}\left[ n \cdot (n - 1)\dotsm(n - k + 2) \right]( n + 1 )                                                                        \\
+        =                               & \frac{1}{k!}\left[ (n + 1) \cdot (n) \cdot (n - 1) \dotsm (n - k + 1 + 1) \right]                                                           \\
+        =                               & \frac{(n + 1)!}{k!(n + 1 - k)!}                                                                                                             \\
+        :=                              & \binom{n+1}{k}                                                                                   &  & \text{by definition}~\ref{binom coef}
+    \end{align*}
+\end{proof}
+
+Another intuitive proof goes as so:
+
+\begin{proof}[Sketch of intuitive proof]
+    \renewcommand{\qedsymbol}{\ensuremath{\bigstar}}% Special QED for "sketch of proof"
+    Suppose we have $n + 1$ players needing to form teams of $k$ players. We have $n$
+    ``regular'' players and one special player, Moshe. There are then two mutually
+    exclusive options to form our teams:
+    \begin{itemize}
+        \item Moshe is on the team and we must choose the remaining $k - 1$ players from
+              the remaining $n$ ``regular'' players: $\binom{n}{k - 1}$
+        \item Moshe is not on the team and we must choose all $k$ players from the
+              remaining $n$ ``regular'' players: $\binom{n}{k}$
+    \end{itemize}
+
+    Since these two options enumerate all of the ways to split our group of $n + 1$ into
+    groups of $k$, it follows that
+    \[
+        \binom{n}{k-1} + \binom{n}{k} = \binom{n + 1}{k}. \qedhere
+    \]
+\end{proof}
+
+Note that this defines the recursive rule for constructing Pascal's Triangle, along with
+the necessary base cases that $\binom{n}{0} = \binom{n}{n} = 1$.
+
+\begin{lemma}[Binomial Theorem for integer exponents]
+    $\forall x, y \in \mathbb{R}, n \in \mathbb{N} \setminus \{0\}$:
+    \[
+        (x + y)^n = \sum_{k=0}^n \binom{n}{k} x^{n-k} y^k.
+    \]
+\end{lemma}
+\begin{proof}
+    The base cases of $n = 0$, $n = 1$, and $n = 2$ are trivial. It is assumed that the
+    reader can check these simple cases.
+
+    {\boldmath\bfseries
+        Inductive Step: Show that
+        \[
+            (a + b)^n =        \sum_{k=0}^n \binom{n}{k} a^{n-k} b^k
+                      \implies (a + b)^{n+1}
+                      =        \sum_{k=0}^{n+1} \binom{n+1}{k} a^{n+1-k} b^k
+        \]for $n > 2$.}
+
+    \begin{align*}
+        (a + b)^{n+1} & = (a + b)(a + b)^n                                                                                                    &  & \text{by def'n of integer exponentiation}             \\
+                      & = (a + b)\sum_{k=0}^n \binom{n}{k} a^{n-k} b^k                                                                        &  & \text{by inductive hypothesis}                        \\
+                      & = a\sum_{k=0}^n \binom{n}{k} a^{n-k} b^k + b\sum_{j=0}^n \binom{n}{j} a^{n-j} b^j                                                                                                \\
+                      & = \sum_{k=0}^n \binom{n}{k} a^{n-k+1} b^k + b\sum_{j=0}^n \binom{n}{j} a^{n-j} b^{j+1}                                                                                           \\
+                      & = \binom{n}{0} a^{n+1} b^0 + \binom{n}{1}a^n b^1 + \cdots + \binom{n}{n} a^1 b^n                                                                                                 \\
+                      & \quad + \binom{n}{0} a^n b^1 + \binom{n}{1} a^{n-1} b^2 + \cdots + \binom{n}{n} a^0 b^{n+1}                                                                                      \\
+                      & = \binom{x}{0} a^{n+1} b^0                                                                                                                                                       \\
+                      & \quad + \left[ \binom{n}{1} + \binom{n}{0} \right] a^n b^1 + \left[ \binom{n}{2} + \binom{n}{1} \right] a^{n-1} b^2 +                                                            \\
+                      & \quad\quad \cdots + \left[ \binom{n}{n} + \binom{n}{n-1} \right] a^1 b^n + \binom{n}{n} a^0 b^{n+1}                   &  & \text{factoring out like terms}                       \\
+                      & = \binom{x}{0} a^{n+1} b^0 + \binom{n+1}{1} a^n b^1 +                                                                                                                            \\
+                      & \quad \cdots + \binom{n+1}{n} a^1 b^n + \binom{n}{n} a^0 b^{n+1}                                                      &  & \text{by Lemma~\ref{pascal's rule} (Pascal's rule)}   \\
+                      & = \binom{n+1}{0} a^{n+1} b^0 + \binom{n+1}{1} a^n b^1 +                                                               &  & \text{since } \binom{n}{0} = \binom{n+1}{0}           \\
+                      & \quad \cdots + \binom{n+1}{n} a^1 b^n + \binom{n+1}{n+1} a^0 b^{n+1}                                                  &  & \phantom{since} = \binom{n}{n} = \binom{n+1}{n+1} = 1 \\
+                      & = \sum_{k=0}^{n+1} \binom{n+1}{k} a^{n+1-k} b^k
+    \end{align*}
+\end{proof}
+
+\end{document}
