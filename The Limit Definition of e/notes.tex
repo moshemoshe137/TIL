@@ -273,21 +273,79 @@ though this still remains to be proven here.
 Finally, we can conclude that the limit $L$ exists after ruling out oscillation using
 the \textbf{monotone convergence theorem} or noticing that the series is Cauchy.
 
+% \begin{lemma}
+%     \label{ln derivative}
+%     \[
+%         \frac{\mathrm{d}}{\mathrm{d}x} \ln(x) = \frac{1}{x}
+%     \]
+% \end{lemma}
+% \begin{proof}
+%     By the Fundamental Theorem of Calculus, we have that
+%     \[
+%         \frac{\mathrm{d}}{\mathrm{d}x} \int_1^x \frac{1}{t} \,dt = \frac{1}{x}.
+%     \]
+% \end{proof}
 \begin{lemma}
-    \label{ln derivative}
-    \[
-        \frac{\mathrm{d}}{\mathrm{d}x} \ln(x) = \frac{1}{x}
-    \]
+    $\ln(x)$ is an injective function.
 \end{lemma}
 \begin{proof}
-    By the Fundamental Theorem of Calculus, we have that
-    \[
-        \frac{\mathrm{d}}{\mathrm{d}x} \int_1^x \frac{1}{t} \,dt = \frac{1}{x}.
-    \]
+    Since $\frac{\mathrm{d}}{\mathrm{d}x} \ln(x) = \frac{1}{x} > 0$ for all $x > 0$,
+    $\ln(x)$ is strictly increasing and is therefore an injective function.
 \end{proof}
 
 \subsection{$L = e$}
 
+\begin{lemma}[The product rule for logarithms]
+    \[
+        \ln(ab) = \ln(a) + \ln(b)
+    \]
+\end{lemma}
+\begin{proof}
+    \begin{align*}
+        \ln(ab) := & \int_1^{ab} \frac{1}{t} \,dt                                                                     \\
+        =          & \int_1^a \frac{1}{t} \,dt + \int_a^{ab} \frac{1}{t} \,dt                                         \\
+        =          & \ln(a) + \int_1^b \frac{1}{au} a \,du                    &  & \text{by the substitution } t = au \\
+        =          & \ln(a) + \int_1^b \frac{1}{u} \,du                                                               \\
+        =          & \ln(a) + \ln(b)
+    \end{align*}
+\end{proof}
+\begin{lemma}[The power rule for logarithms]
+    \[
+        \ln(a^r) = r\ln(a)
+    \]
+\end{lemma}
+\begin{proof}
+    To begin, assume $r \in \mathbb{N}$. After establishing the simple base cases, we
+    can show that
+    \begin{align*}
+        \ln(a^r) = r \ln(a) & \implies \ln(a^{r+1}) & = & \ln(a^r a)                                                       \\
+                            &                       & = & \ln(a^r) + \ln(a) &  & \text{by the product rule for logarithms} \\
+                            &                       & = & r\ln(a) + \ln(a)  &  & \text{by the induction hypothesis}        \\
+                            &                       & = & (r + 1)\ln(a)
+    \end{align*}
+    Therefore, the lemma holds for $r \in \mathbb{N}$ by induction. For
+    $r \in \mathbb{Z}$, notice
+    \begin{align*}
+        0 & = \ln(1)                                                                             \\
+          & = \ln(a^r a^{-r})                                                                    \\
+          & = \ln(a^r) + \ln(a^{-r})        &  & \text{by the product rule for logarithms}       \\
+          & = r\ln(a) + \ln(a^{-r})         &  & \text{by the power rule for $r \in \mathbb{Z}$} \\
+          & \implies \ln(a^{-r}) = -r\ln(a)
+    \end{align*}
+    For a rational exponent $r = \frac{p}{q}$
+    \begin{align*}
+        \ln(a^{p/q}) & = q\frac{1}{q}\ln(a^{p/q})                                                                      \\
+                     & = \frac{1}{q}\ln\left( (a^{p/q})^q \right) &  & \text{by the power rule for $r \in \mathbb{Z}$} \\
+                     & = \frac{1}{q}\ln(a^p)                                                                           \\
+                     & = \frac{p}{q}\ln(a)                        &  & \text{by the power rule for $r \in \mathbb{Z}$}
+    \end{align*}
+    Irrational exponents are only loosely defined in our system here. However, for
+    $r \in \mathbb{R}, r \not \in \mathbb{Q}$ we can define $a^r$ as
+    \[
+        a^r := \lim_{\substack{x \to r\\x \in \mathbb{Q}}} a^x
+    \]
+    and a similar result quickly follows.
+\end{proof}
 \begin{theorem}
     $L = e$, the unique value such that $\ln(e) = 1$.
 \end{theorem}
@@ -301,14 +359,15 @@ the \textbf{monotone convergence theorem} or noticing that the series is Cauchy.
     throughout:
     \[
         \everymath{\displaystyle} \begin{array}{rlllllr}
-                                               & \int_1^{1+1/x} \frac{1}{1 + \frac{1}{x}}\,dt          & \leq & \int_1^{1+1/x} \frac{1}{t}\,dt     & \leq & \int_1^{1+1/x} 1\,dt                                       \\
-                                      \implies & \frac{1}{x + 1}                                       & \leq & \ln\left( 1 + \frac{1}{x} \right)  & \leq & \frac{1}{x}          & \text{by Lemma~\ref{ln derivative}} \\
-                                      \implies & \frac{x}{x + 1}                                       & \leq & x\ln\left( 1 + \frac{1}{x} \right) & \leq & 1                                                          \\
-                                      \implies & \lim_{x \to \infty}x\ln\left( 1 + \frac{1}{x} \right) & =    & 1                                  &      &                      &       \text{by the Squeeze Theorem}
+                                               & \int_1^{1+1/x} \frac{1}{1 + \frac{1}{x}}\,dt          & \leq & \int_1^{1+1/x} \frac{1}{t}\,dt     & \leq & \int_1^{1+1/x} 1\,dt                                 \\
+                                      \implies & \frac{1}{x + 1}                                       & \leq & \ln\left( 1 + \frac{1}{x} \right)  & \leq & \frac{1}{x}          & \text{by definition of $\ln$} \\
+                                      \implies & \frac{x}{x + 1}                                       & \leq & x\ln\left( 1 + \frac{1}{x} \right) & \leq & 1                                                    \\
+                                      \implies & \lim_{x \to \infty}x\ln\left( 1 + \frac{1}{x} \right) & =    & 1                                  &      &                      & \text{by the Squeeze Theorem}
                                   \end{array}
     \]
-    By the continuity of $\ln$\footnote{to be proven} and the logarithm power
-    rule\footnote{to be proven, too}, we have that
+    By the continuity of $\ln$\footnote{The Fundamental Theorem of Calculus (FTC)
+    guarantees the differentiability (and therefore continuity) of $\ln$}, and the
+    logarithm power rule, we have that
     \begin{align*}
         \ln L & = \ln\left[ \eLim \right]                                                                        \\
               & = \lim_{n \to \infty} \ln\left[ \eTerm \right]           &  & \text{by continuity}               \\
@@ -316,7 +375,6 @@ the \textbf{monotone convergence theorem} or noticing that the series is Cauchy.
               & = 1                                                      &  & \text{from above}                  \\
               & = : \ln e                                                &  & \text{by our definition of $e$}
     \end{align*}
-    Since $\ln$ is injective\footnote{follows easily from its integral definition}, we
-    conclude that $L = e$.
+    Since $\ln$ is an injective function, we conclude that $L = e$.
 \end{proof}
 \end{document}
